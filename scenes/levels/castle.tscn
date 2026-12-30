@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/castle/flag.png" id="8_8lpqs"]
 [ext_resource type="Texture2D" path="res://assets/art/props/castle/sword.png" id="9_f0q0a"]
 [ext_resource type="Texture2D" path="res://assets/art/props/castle/gate.png" id="10_b6t18"]
+[ext_resource type="PackedScene" path="res://scenes/player/vaelor.tscn" id="11_m4vqx"]
 
 [sub_resource type="Gradient" id="Gradient_5ikyo"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -38,7 +39,6 @@ tile_map_data = PackedByteArray("AAD9//3/AAANABUAAAD+//3/AAAOABUAAAD///3/AAAPABU
 tile_set = ExtResource("1_xe1w2")
 
 [node name="Decor" type="TileMapLayer" parent="." unique_id=814622730]
-z_index = 1
 tile_map_data = PackedByteArray("AAAAAA0AAAAEABIAAAABAA0AAAAFABIAAAACAA0AAAAGABIAAAADAA0AAAAHABIAAAAEAA0AAAAIABIAAAAFAA0AAAAJABIAAAAGAA0AAAAKABIAAAAHAA0AAAALABIAAAAIAA0AAAAEABIAAAAJAA0AAAAFABIAAAAKAA0AAAAGABIAAAALAA0AAAAHABIAAAAMAA0AAAAIABIAAAANAA0AAAAJABIAAAAOAA0AAAAKABIAAAAPAA0AAAALABIAAAAQAA0AAAAEABIAAAARAA0AAAAFABIAAAASAA0AAAAGABIAAAATAA0AAAAHABIAAAAUAA0AAAAIABIAAAAVAA0AAAAJABIAAAAWAA0AAAAKABIAAAAXAA0AAAALABIAAAAYAA0AAAAEABIAAAAZAA0AAAAFABIAAAAaAA0AAAAGABIAAAAbAA0AAAAHABIAAAAcAA0AAAAIABIAAAAdAA0AAAAJABIAAAAeAA0AAAAKABIAAAAfAA0AAAALABIAAAAgAA0AAAAEABIAAAAhAA0AAAAFABIAAAAiAA0AAAAGABIAAAAjAA0AAAAHABIAAAAkAA0AAAAIABIAAAAlAA0AAAAJABIAAAAmAA0AAAAKABIAAAAnAA0AAAALABIAAAAoAA0AAAAEABIAAAApAA0AAAAFABIAAAAqAA0AAAAGABIAAAArAA0AAAAHABIAAAAsAA0AAAAIABIAAAAtAA0AAAAJABIAAAAuAA0AAAAKABIAAAAvAA0AAAALABIAAAAwAA0AAAAEABIAAAAxAA0AAAAFABIAAAAyAA0AAAAGABIAAAAzAA0AAAAHABIAAAA0AA0AAAAIABIAAAA1AA0AAAAJABIAAAA2AA0AAAAKABIAAAA3AA0AAAALABIAAAA4AA0AAAAEABIAAAA5AA0AAAAFABIAAAA6AA0AAAAGABIAAAA7AA0AAAAHABIAAAA=")
 tile_set = ExtResource("1_xe1w2")
 collision_enabled = false
@@ -127,14 +127,16 @@ energy = 1.8
 texture = SubResource("GradientTexture2D_70ret")
 
 [node name="PlayerSpawn" type="Marker2D" parent="." unique_id=21151530]
-position = Vector2(80, 224)
+position = Vector2(80, 227)
 
-[node name="ExitToForest" type="Marker2D" parent="." unique_id=2106291412]
-position = Vector2(992, 224)
+[node name="Vaelor" parent="PlayerSpawn" unique_id=1805035865 instance=ExtResource("11_m4vqx")]
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1618627914]
-position = Vector2(320, 136)
+[node name="Camera2D" type="Camera2D" parent="PlayerSpawn/Vaelor" unique_id=1618627914]
+position = Vector2(0, -96)
 limit_left = -48
 limit_top = -48
 limit_right = 1008
 limit_bottom = 320
+
+[node name="ExitToForest" type="Marker2D" parent="." unique_id=2106291412]
+position = Vector2(992, 224)
