@@ -7,7 +7,7 @@
 
 ## Setup
 
-1. Install [Godot 4.7.2](https://godotengine.org/download) (standard build, not .NET).
+1. Install [Godot 4.8](https://godotengine.org/download) (standard build, not .NET).
 2. Install [Git LFS](https://git-lfs.com) and run `git lfs install` once.
 3. Clone, then open `project.godot` in Godot.
 4. VS Code: install the recommended **godot-tools** extension and point it at the running editor (Editor Settings → Text Editor → External).
@@ -32,11 +32,11 @@
 Each character has a sheet (`.png`) and its timing (`.json`) in `assets/art/characters/`. The `_animations.tres` next to them is generated, so don't edit it by hand. After replacing a sheet or its json, or changing a box in the two hit box files named below, run:
 
 ```powershell
-& "C:\GODOT E\Godot_v4.7.2-stable_win64_console.exe" --headless --path . --import
+& "C:\GODOT E\Godot_v4.8-stable_win64_console.exe" --headless --path . --import
 ```
 
 ```powershell
-& "C:\GODOT E\Godot_v4.7.2-stable_win64_console.exe" --headless --path . --script res://scripts/tools/build_character_animations.gd
+& "C:\GODOT E\Godot_v4.8-stable_win64_console.exe" --headless --path . --script res://scripts/tools/build_character_animations.gd
 ```
 
 Hit boxes come from the json. `data/player/vaelor_hitboxes.tres` and `data/enemies/farmer_hitboxes.tres` add the ones it lacks, measured from the point on the ground under the character.

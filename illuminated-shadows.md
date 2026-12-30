@@ -11,7 +11,7 @@ Snapshot: 2026-12-28. Compact copy of the Notion design, for sessions without No
 
 ## Overview
 
-2D pixel-art action platformer in Godot 4.7.2 (GDScript). Vaelor, a masked vampire who consumes souls, seeks to become a saint and is judged by every soul he spares or takes.
+2D pixel-art action platformer in Godot 4.8 (GDScript). Vaelor, a masked vampire who consumes souls, seeks to become a saint and is judged by every soul he spares or takes.
 
 - **Team:** solo dev makes art, animation, levels, music, SFX and voice. Claude writes code, shaders and VFX.
 - **Targets:** demo Jan 7, 2027. Full release within ~1 year, 4-8 h long, max 7-8 churches (plan: 5 full + final).
@@ -103,7 +103,7 @@ Vaelor wakes after a long sleep in which he witnessed the suffering he caused. S
 
 ## Code rules
 
-- Godot 4.7 APIs only. Static typing everywhere. No code comments.
+- Godot 4.8 APIs only. Static typing everywhere. No code comments.
 - Input only through actions: `move_left/right/up/down`, `jump`, `attack`, `evade`, `skill`, `drain`, `interact`, `pause`. Never raw keys or `ui_*`.
 - Physics layers 1-9: world, player, enemy, player_hurtbox, enemy_hurtbox, player_attack, enemy_attack, soul, interactable.
 - Folders: `assets`, `scenes`, `scripts`, `data`, `addons`. Tunable numbers live in `.tres` files under `data/`.
