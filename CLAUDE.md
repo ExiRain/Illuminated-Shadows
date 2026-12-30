@@ -21,3 +21,8 @@
 - Run Godot headless: `"C:\GODOT E\Godot_v4.8-stable_win64_console.exe" --headless --path . --quit-after 120` must show no errors.
 - Run the code-review skill on the change.
 - Small commits with clear messages. Never commit `.godot/`, builds, or recordings. Art/audio go through Git LFS.
+
+## Git
+- Work on `dev`. `main` is production: merge into it only when I say so, never on your own.
+- Versions are tags, not branches. Create a tag only when I say so, and I say which one; don't invent a version or pick a moment yourself.
+- Push tags explicitly (`git push origin <tag>`); `git push` alone does not carry them.

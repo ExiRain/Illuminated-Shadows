@@ -61,6 +61,26 @@ data/{player,moves,enemies,bosses}   # .tres resources: tunable values live here
 addons/
 ```
 
+## Branches and versions
+
+- `dev` is where work happens. Commit here by default.
+- `main` is production: only what is finished and playable. It is merged from `dev` on the solo dev's word, never automatically.
+- Versions are tags, not branches. A tag is nailed to one commit and never moves, so it names a moment the project can be returned to by name.
+- Tags go up as the game grows, on the solo dev's word: what to tag and when is their call, not Claude's.
+
+```powershell
+git switch dev                 # work here
+git switch main; git merge dev # release, only when told to
+git tag -a v0.2.0 -m "..."     # mark a moment, only when told to
+git push origin v0.2.0         # tags are not pushed by git push on their own
+```
+
+| | branch | tag |
+|---|---|---|
+| moves | yes, with every commit | never |
+| answers | where am I working | what did I release |
+| example | `main`, `dev` | `v0.1.0` |
+
 ## Rules
 
 - Art, audio and fonts are stored with Git LFS (see `.gitattributes`).
