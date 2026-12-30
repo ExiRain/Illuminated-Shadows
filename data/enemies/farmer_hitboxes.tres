@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="HitboxOverrides" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/hitbox_overrides.gd" id="1_hitbox_overrides"]
+
+[resource]
+script = ExtResource("1_hitbox_overrides")
+boxes = Dictionary[String, Rect2]({
+"stab-6": Rect2(0, -36, 58, 11),
+"stab-7": Rect2(0, -36, 58, 11)
+})

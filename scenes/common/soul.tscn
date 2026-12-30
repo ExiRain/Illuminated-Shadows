@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/common/soul.gd" id="1_soul"]
+
+[sub_resource type="Gradient" id="Gradient_light"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(0.6666667, 0.9411765, 1, 1, 0.24313726, 0.6509804, 0.8862745, 0.5, 0.1254902, 0.34509805, 0.6666667, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_light"]
+gradient = SubResource("Gradient_light")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_glow"]
+blend_mode = 1
+
+[node name="Soul" type="Node2D" unique_id=1729032012]
+z_index = 1
+script = ExtResource("1_soul")
+light_texture = SubResource("GradientTexture2D_light")
+
+[node name="Glow" type="Node2D" parent="." unique_id=494562151]
+material = SubResource("CanvasItemMaterial_glow")
+
+[connection signal="draw" from="Glow" to="." method="_on_glow_draw"]

@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/farmer.gd" id="1_visk0"]
+[ext_resource type="Resource" path="res://data/enemies/farmer_stats.tres" id="2_6m83h"]
+[ext_resource type="Script" path="res://scripts/components/character_visual.gd" id="3_bmvbn"]
+[ext_resource type="Shader" path="res://assets/art/vfx/character.gdshader" id="4_pse26"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/villagers/farmer.png" id="5_5nw7l"]
+[ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="6_wa7dk"]
+[ext_resource type="AnimationLibrary" path="res://assets/art/characters/villagers/farmer_animations.tres" id="7_t14ii"]
+[ext_resource type="PackedScene" path="res://scenes/common/soul.tscn" id="8_soul"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ddplg"]
+size = Vector2(16, 52)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kdv6y"]
+shader = ExtResource("4_pse26")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ohval"]
+resource_local_to_scene = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p7lm3"]
+size = Vector2(22, 52)
+
+[node name="Farmer" type="CharacterBody2D" unique_id=1924765471]
+collision_layer = 4
+script = ExtResource("1_visk0")
+stats = ExtResource("2_6m83h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=854484137]
+position = Vector2(0, -26)
+shape = SubResource("RectangleShape2D_ddplg")
+
+[node name="Visual" type="Node2D" parent="." unique_id=429526858]
+script = ExtResource("3_bmvbn")
+
+[node name="Sprite2D" type="Sprite2D" parent="Visual" unique_id=1740863246]
+material = SubResource("ShaderMaterial_kdv6y")
+texture = ExtResource("5_5nw7l")
+centered = false
+offset = Vector2(-59, -111)
+region_enabled = true
+region_rect = Rect2(0, 0, 154, 111)
+
+[node name="Hitbox" type="Area2D" parent="Visual" unique_id=617439051]
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("6_wa7dk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Visual/Hitbox" unique_id=462356068]
+shape = SubResource("RectangleShape2D_ohval")
+disabled = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Visual" unique_id=686793961]
+callback_mode_process = 0
+libraries/ = ExtResource("7_t14ii")
+
+[node name="Soul" parent="Visual" unique_id=1431728122 instance=ExtResource("8_soul")]
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=83924256]
+collision_layer = 16
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1532017741]
+position = Vector2(0, -26)
+shape = SubResource("RectangleShape2D_p7lm3")
+
+[connection signal="animation_finished" from="Visual/AnimationPlayer" to="." method="_on_animation_finished"]
+[connection signal="area_entered" from="Hurtbox" to="." method="_on_hurtbox_area_entered"]
+[connection signal="emptied" from="Visual/Soul" to="." method="queue_free"]
