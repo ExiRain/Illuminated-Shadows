@@ -4,8 +4,11 @@ extends Node2D
 const SECTION_GAP: float = 0.001
 const LIGHT_TIME: float = 0.16
 
+static var freezes: int = 0
+
 var light: float = 0.0
 var light_point: Vector2
+var flashes: int = 0
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -41,10 +44,24 @@ func show_hit(reaction: StringName, hitstop: float) -> void:
 	light = 0.0
 	sprite.set_instance_shader_parameter(&"soul_light", Vector3.ZERO)
 	sprite.set_instance_shader_parameter(&"flash", 1.0)
+	flashes += 1
+	freezes += 1
 	Engine.time_scale = 0.0
 	var pause: SceneTreeTimer = get_tree().create_timer(hitstop, true, false, true)
-	pause.timeout.connect(Engine.set_time_scale.bind(1.0))
-	pause.timeout.connect(sprite.set_instance_shader_parameter.bind(&"flash", 0.0))
+	pause.timeout.connect(CharacterVisual._thaw)
+	pause.timeout.connect(_stop_flash)
+
+
+static func _thaw() -> void:
+	freezes = maxi(freezes - 1, 0)
+	if freezes == 0:
+		Engine.time_scale = 1.0
+
+
+func _stop_flash() -> void:
+	flashes -= 1
+	if flashes == 0:
+		sprite.set_instance_shader_parameter(&"flash", 0.0)
 
 
 func shine(point: Vector2, strength: float) -> void:
