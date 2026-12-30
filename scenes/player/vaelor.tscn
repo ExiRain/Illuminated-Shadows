@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/player/vaelor.gd" id="1_biqkv"]
+[ext_resource type="Resource" path="res://data/player/vaelor_stats.tres" id="2_1wnfs"]
+[ext_resource type="Script" path="res://scripts/resources/move.gd" id="3_w5fd2"]
+[ext_resource type="Resource" path="res://data/moves/vaelor_rise.tres" id="4_ye075"]
+[ext_resource type="Resource" path="res://data/moves/vaelor_slam.tres" id="5_2o5a5"]
+[ext_resource type="Resource" path="res://data/moves/vaelor_spin.tres" id="6_ibsco"]
+[ext_resource type="Script" path="res://scripts/components/character_visual.gd" id="7_nd8rq"]
+[ext_resource type="Shader" path="res://assets/art/vfx/character.gdshader" id="8_yggqt"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/vaelor/vaelor.png" id="9_6xdbt"]
+[ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="10_owadf"]
+[ext_resource type="AnimationLibrary" path="res://assets/art/characters/vaelor/vaelor_animations.tres" id="11_2p7j0"]
+[ext_resource type="Resource" path="res://data/moves/vaelor_plunge.tres" id="12_plunge"]
+[ext_resource type="Resource" path="res://data/moves/vaelor_fear.tres" id="13_fear"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8le4m"]
+size = Vector2(16, 54)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mpxs6"]
+shader = ExtResource("8_yggqt")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v33rj"]
+resource_local_to_scene = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jm4bb"]
+size = Vector2(20, 52)
+
+[node name="Vaelor" type="CharacterBody2D" unique_id=1805035865 groups=["player"]]
+collision_layer = 2
+script = ExtResource("1_biqkv")
+stats = ExtResource("2_1wnfs")
+combo = Array[ExtResource("3_w5fd2")]([ExtResource("4_ye075"), ExtResource("5_2o5a5"), ExtResource("6_ibsco")])
+plunge = ExtResource("12_plunge")
+fear = ExtResource("13_fear")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=416558866]
+position = Vector2(0, -27)
+shape = SubResource("RectangleShape2D_8le4m")
+
+[node name="Visual" type="Node2D" parent="." unique_id=582934953]
+script = ExtResource("7_nd8rq")
+
+[node name="Sprite2D" type="Sprite2D" parent="Visual" unique_id=83501028]
+material = SubResource("ShaderMaterial_mpxs6")
+texture = ExtResource("9_6xdbt")
+centered = false
+offset = Vector2(-96, -100)
+region_enabled = true
+region_rect = Rect2(0, 0, 189, 104)
+
+[node name="Face" type="Marker2D" parent="Visual" unique_id=1471217083]
+position = Vector2(5, -46)
+
+[node name="Hitbox" type="Area2D" parent="Visual" unique_id=1411451059]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("10_owadf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Visual/Hitbox" unique_id=753735002]
+shape = SubResource("RectangleShape2D_v33rj")
+disabled = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Visual" unique_id=1115428847]
+callback_mode_process = 0
+libraries/ = ExtResource("11_2p7j0")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1576687324]
+collision_layer = 8
+collision_mask = 64
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=169556681]
+position = Vector2(0, -26)
+shape = SubResource("RectangleShape2D_jm4bb")
+
+[connection signal="animation_finished" from="Visual/AnimationPlayer" to="." method="_on_animation_finished"]
+[connection signal="area_entered" from="Hurtbox" to="." method="_on_hurtbox_area_entered"]

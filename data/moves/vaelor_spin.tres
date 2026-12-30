@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Move" format=3 uid="uid://ce78rpn10b3hm"]
+
+[ext_resource type="Script" uid="uid://hmfo5tq4skuv" path="res://scripts/resources/move.gd" id="1_move"]
+
+[resource]
+script = ExtResource("1_move")
+animation = &"combo-spin-spin"
+start_time = 0.07
+damage = 25
+knockback = 320.0
+hitstop = 0.12

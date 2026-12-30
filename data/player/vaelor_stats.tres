@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="PlayerStats" format=3 uid="uid://cyhjmaidgbe6t"]
+
+[ext_resource type="Script" uid="uid://bp1ynoixslnxe" path="res://scripts/resources/player_stats.gd" id="1_player_stats"]
+
+[resource]
+script = ExtResource("1_player_stats")
+max_health = 100
+invulnerable_time = 1.0
+press_memory = Dictionary[StringName, float]({
+&"attack": 0.35,
+&"evade": 0.15,
+&"fear": 0.15,
+&"jump": 0.15
+})
+walk_speed = 50.0
+walk_drawn_speed = 50.0
+friction = 2000.0
+air_speed = 200.0
+jump_speed = 525.0
+jump_cut_speed = 210.0
+jump_windup = 0.11
+gravity_scale = 1.7
+apex_speed = 225.0
+coyote_time = 0.1
+evade_speed = 260.0
+evade_time = 0.39
+evade_cooldown = 0.3
+fear_cooldown = 6.0
+consume_reach = 160.0
