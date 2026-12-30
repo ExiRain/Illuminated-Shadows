@@ -12,7 +12,7 @@ press_memory = Dictionary[StringName, float]({
 &"fear": 0.15,
 &"jump": 0.15
 })
-walk_speed = 50.0
+walk_speed = 90.0
 walk_drawn_speed = 50.0
 friction = 2000.0
 air_speed = 200.0
